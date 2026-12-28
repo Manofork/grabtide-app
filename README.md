@@ -3,6 +3,28 @@
 A download manager for Windows with a Chrome extension that hands browser downloads to it.
 The name lives in `internal/brand/brand.json`; change it there and run `build.sh`.
 
+## Screenshots
+
+Version 1.2.0, taken on a test machine running Linux, so folder names look different on Windows. The film on the test page is Big Buck Bunny, (c) Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+A download button appears on a playing video:
+
+![Download video button on a playing video](docs/screenshots/1-video-button.png)
+
+Choose the name, category and folder:
+
+![Download window](docs/screenshots/2-download-window.png)
+
+The file arrives over several connections at once, and can be paused:
+
+![Download in progress with eight connections](docs/screenshots/3-progress.png)
+
+![Download complete](docs/screenshots/4-complete.png)
+
+The main window lists every download:
+
+![Main window with three downloads](docs/screenshots/5-main-window.png)
+
 ## Install
 
 1. Run `Grabtide-Setup-1.2.0.exe`. It installs for your user only and needs no administrator rights, unless you choose a folder such as Program Files. Run a newer version over the old one to update; Chrome can stay open. The file is not code signed, so Windows SmartScreen may ask you to confirm with More info, Run anyway.
