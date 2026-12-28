@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Downloads</title><style>
+:root{color-scheme:light dark;--bg:#fff;--line:#d9e1e1;--text:#14211f;--dim:#5b6d6b;--accent:#0b7a72;--on:#fff;--hover:#eaf1f0;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#1a2321;--line:#2d3a37;--text:#e6eeec;--dim:#94a7a3;--accent:#35b5a8;--on:#06201d;--hover:#22302d;--bad:#ff8a80}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;width:310px;padding:14px;font:13px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);display:grid;gap:11px}
+header{display:flex;gap:10px;align-items:center}header img{width:28px}h1{font-size:15px;margin:0}h2{font-size:12px;margin:0 0 6px;color:var(--dim)}
+.dim{color:var(--dim)}.bad{color:var(--bad)}label{display:flex;gap:9px;align-items:center}input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+button{font:inherit;color:inherit;width:100%;min-height:32px;border:1px solid var(--line);background:none;border-radius:6px;padding:6px 12px}button:hover{background:var(--hover)}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#media{display:grid;gap:6px;max-height:190px;overflow:auto}#media button{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style></head><body>
+<header><img src="icons/32.png" alt=""><div><h1 id="name"></h1><div id="state" class="dim" role="status">Checking...</div></div></header>
+<label><input type="checkbox" id="capture">Take over downloads</label>
+<label id="siteRow"><input type="checkbox" id="site"><span id="siteText"></span></label>
+<div id="mediaBox" hidden><h2>Videos and sound on this page</h2><div id="media"></div></div>
+<button id="links">Download all links on this page</button>
+<button id="show" class="main"></button>
+<div id="error" class="bad" role="alert" hidden></div>
+<script type="module" src="popup.js"></script></body></html>
