@@ -75,3 +75,7 @@ Everything stays on the computer. The list and settings are in `%LOCALAPPDATA%\G
 ## Build and test
 
 `./build.sh` on Linux or WSL with Go, Python 3, makensis and go-winres. `go test -race ./...` runs the engine tests.
+
+## Contact
+
+Questions or problems: [manoke@hotmail.co.za](mailto:manoke@hotmail.co.za)
