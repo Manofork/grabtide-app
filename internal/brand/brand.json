@@ -3,7 +3,8 @@
   "id": "grabtide",
   "host": "com.grabtide.host",
   "publisher": "Grabtide",
-  "version": "1.2.0",
+  "version": "1.2.1",
+  "contact": "manoke@hotmail.co.za",
   "extensionKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2CNQkDxQ56nboXGMrV3O8kzqUyJ7bNFUWL9l6STFozEsQjyvS5Q7QxRNgVfsFGVsuWYquXc04beKZ4P03BbUo7siNxTxCX5lHWg+bGQUNs2yrnTOU2YyOC6t75iH4NeHw2YTz/9IrmKvSZNvMpmOM5eievXmd1xXXGNYmEn+vjNQ+NdNy5kBpsmtpeCVejX8Fe4rqUq12YOngkjbfvxRif31FCFqgstq28PCaHeR39PgbqUdteq+q2VVqdeYhFkVaoWr8KdBwigVL2O+tuLLEzqz3eEm3DR4cZtR5Pz2FcsU/z2tc0xSWCS6dB0Cuoihv42BfvaDvZk1okk4rCIkoQIDAQAB",
   "extensionId": "nkcpldkfkmcfmoenoihbjgjiejkakbei"
 }

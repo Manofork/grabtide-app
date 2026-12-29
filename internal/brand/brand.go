@@ -11,8 +11,8 @@ import (
 var raw []byte
 
 type Info struct {
-	Name, ID, Host, Publisher, Version string
-	ExtensionID, ExtensionKey          string
+	Name, ID, Host, Publisher, Version, Contact string
+	ExtensionID, ExtensionKey                   string
 }
 
 var B = func() (i Info) {

@@ -134,8 +134,8 @@ const site = http.createServer(async (q, r) => {
   await m.bringToFront();
   for (const [btn, name] of [['Options', 'options'], ['Scheduler', 'scheduler'], ['Add download', 'add']]) {
     await m.click(`#bar >> text=${btn}`); await sleep(300); await m.screenshot({ path: `${shots}/${name}.png` });
-    if (name === 'options') for (const t of ['Browser', 'Connection', 'Folders', 'Site logins']) { await m.click(`.tabs >> text=${t}`); await m.screenshot({ path: `${shots}/options-${t}.png` }); }
-    if (name !== 'add') { await m.click('dialog button.primary'); await sleep(300); ok(!await m.locator('dialog').count(), name + ' saves'); } else await m.keyboard.press('Escape');
+    if (name === 'options') for (const t of ['Browser', 'Connection', 'Folders', 'Site logins', 'Help']) { await m.click(`.tabs >> text=${t}`); await m.screenshot({ path: `${shots}/options-${t}.png` }); }
+    if (name !== 'add') { if (name === 'options') ok((await m.innerText('dialog')).includes(brand.contact) && (await m.innerText('dialog')).includes(brand.version), 'help shows the version and the contact address'); await m.click('dialog button.primary'); await sleep(300); ok(!await m.locator('dialog').count(), name + ' saves'); } else await m.keyboard.press('Escape');
   }
   await m.click('#list tbody tr >> nth=1', { button: 'right' }); await m.screenshot({ path: shots + '/menu.png' });
   await m.click('.menu >> text=Properties'); await sleep(200); await m.screenshot({ path: shots + '/props.png' }); await m.keyboard.press('Escape');

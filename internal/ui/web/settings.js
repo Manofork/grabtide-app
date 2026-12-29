@@ -13,8 +13,10 @@ function tabbed(pages) {
 const page = (...k) => el('div', { style: 'display:grid;gap:12px' }, ...k);
 const list = s => s.toLowerCase().split(/[\s,;]+/).map(x => x.replace(/^\*?\./, '')).filter(Boolean);
 
+const copyButton = (t, label = 'Copy') => el('button', { type: 'button', onclick: e => { navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } }, label);
+
 async function optionsDialog() {
-  const s = await api('settings');
+  const s = await api('settings'), meta = await api('meta');
   s.logins ||= [];
   const theme = select([['system', 'Same as Windows'], ['light', 'Light'], ['dark', 'Dark']], s.theme);
   const auto = check('Start with Windows', s.autostart), clip = check('Watch the clipboard for download links', s.clipboardMonitor);
@@ -51,11 +53,14 @@ async function optionsDialog() {
     General: page(field('Appearance', theme), ask, prog, comp, auto, clip),
     Browser: page(cap, vid, field('File types', exts, 'Only these file types are taken from the browser.'), field('Smallest size', el('div.row', {}, minKB, 'KB, 0 for any size')),
       field('Leave these sites alone', sites, 'One site per line. Hold Alt while you click a link to keep a single download in the browser.'),
-      el('div', {}, el('button', { type: 'button', onclick: async () => browserDialog(await api('meta')) }, 'Set up the browser extension'))),
+      el('div', {}, el('button', { type: 'button', onclick: () => browserDialog(meta) }, 'Set up the browser extension'))),
     Connection: page(field('Connections per file', conns, 'More connections are often faster. Some servers allow only a few, and the app adapts to that.'), field('Tries after an error', retries), field('Give up waiting after', el('div.row', {}, tmo, 'seconds')),
       el('div.row', {}, lon, lkb, 'KB per second'), field('Proxy', pm), field('Proxy address', pu), field('Browser identity', ua)),
     Folders: page(grid([['Category', '22%'], ['File types', '30%'], ['Folder', ''], ['', '58px']], catBody), el('div', {}, el('button', { type: 'button', onclick: () => catRow({ name: '', exts: [], dir: s.categories[0].dir }) }, 'Add category'))),
     'Site logins': page(el('p.dim', {}, 'Used when a server asks for a user name and password. They are stored encrypted for your Windows account.'), grid([['Site', ''], ['User name', '28%'], ['Password', '28%'], ['', '58px']], logBody), el('div', {}, el('button', { type: 'button', onclick: () => logRow({ host: '', username: '', password: '' }) }, 'Add login'))),
+    Help: page(field('Version', el('span', {}, `${meta.name} ${meta.version}`)), field('Contact', el('span.selectable', {}, meta.contact)),
+      el('p.dim', {}, 'Questions or problems? Send an email and mention the version above.'),
+      el('div.row', {}, el('button', { type: 'button', onclick: () => api('writeMail').catch(e => alertBox(e.message)) }, 'Write an email'), copyButton(meta.contact, 'Copy address'))),
   });
   const d = modal('Options', pages, [{ text: 'Cancel' }, { text: 'Save', primary: true, run: async () => {
     const cats = [...catBody.children].map(r => r.read());
@@ -97,11 +102,10 @@ function schedulerDialog(queues, current) {
 }
 
 function browserDialog(meta) {
-  const copy = t => el('button', { type: 'button', onclick: e => { navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } }, 'Copy');
   modal('Set up the browser extension', [el('p', {}, 'Chrome only installs extensions by itself when they come from its own store, so this takes a minute the first time. It works the same in Edge and Brave.'),
-    el('ol.steps', {}, el('li', {}, 'Open this address in your browser: ', el('code', {}, 'chrome://extensions'), ' ', copy('chrome://extensions')),
+    el('ol.steps', {}, el('li', {}, 'Open this address in your browser: ', el('code', {}, 'chrome://extensions'), ' ', copyButton('chrome://extensions')),
       el('li', {}, 'Turn on Developer mode. In Chrome the switch is at the top right.'),
-      el('li', {}, 'Choose Load unpacked and select this folder: ', el('code', {}, meta.extDir), ' ', copy(meta.extDir)),
+      el('li', {}, 'Choose Load unpacked and select this folder: ', el('code', {}, meta.extDir), ' ', copyButton(meta.extDir)),
       el('li', {}, `Pin ${meta.name} from the puzzle icon if you want it on the toolbar.`)),
     el('p.dim', {}, 'Keep the folder where it is. The browser loads the extension from there.')],
   [{ text: 'Open folder', left: true, run: async () => { await api('openExtDir'); return false; } }, { text: 'Done', primary: true }]);

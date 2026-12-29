@@ -1,7 +1,7 @@
 # Grabtide
 
 A download manager for Windows with a Chrome extension that hands browser downloads to it.
-The name lives in `internal/brand/brand.json`; change it there and run `build.sh`.
+The name and contact address live in `internal/brand/brand.json`; change it there and run `build.sh`.
 
 ## Screenshots
 
@@ -27,7 +27,7 @@ The main window lists every download:
 
 ## Install
 
-1. Run `Grabtide-Setup-1.2.0.exe`. It installs for your user only and needs no administrator rights, unless you choose a folder such as Program Files. Run a newer version over the old one to update; Chrome can stay open. The file is not code signed, so Windows SmartScreen may ask you to confirm with More info, Run anyway.
+1. Run `Grabtide-Setup-1.2.1.exe`. It installs for your user only and needs no administrator rights, unless you choose a folder such as Program Files. Run a newer version over the old one to update; Chrome can stay open. The file is not code signed, so Windows SmartScreen may ask you to confirm with More info, Run anyway.
 2. In the app choose Set up browser and follow the steps: open `chrome://extensions`, turn on Developer mode, choose Load unpacked, and pick the `extension` folder inside the install folder. Edge and Brave work the same way.
 
 Chrome does not let an installer add an extension that is not in the Chrome Web Store, which is why step 2 is done by hand.

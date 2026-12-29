@@ -161,7 +161,7 @@ func (s *Server) routes() {
 	s.fns = map[string]func(json.RawMessage) (any, error){}
 
 	on(s, "meta", func(none) (any, error) {
-		return map[string]any{"name": brand.B.Name, "version": brand.B.Version, "extDir": s.ExtDir}, nil
+		return map[string]any{"name": brand.B.Name, "version": brand.B.Version, "contact": brand.B.Contact, "extDir": s.ExtDir}, nil
 	})
 	on(s, "state", func(none) (any, error) {
 		set := m.Settings()
@@ -239,6 +239,7 @@ func (s *Server) routes() {
 	}) (any, error) {
 		return platform.PickFolder(r.Start)
 	})
+	on(s, "writeMail", func(none) (any, error) { return nil, platform.Open("mailto:" + brand.B.Contact) })
 	on(s, "openExtDir", func(none) (any, error) { return nil, platform.Open(s.ExtDir) })
 	on(s, "window", func(r struct {
 		View string `json:"view"`

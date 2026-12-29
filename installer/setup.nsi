@@ -1,4 +1,4 @@
-; Built by build.sh, which passes NAME, ID, VERSION, PUBLISHER, SRC and OUT.
+; Built by build.sh, which passes NAME, ID, VERSION, PUBLISHER, CONTACT, SRC and OUT.
 Unicode true
 SetCompressor /SOLID lzma
 RequestExecutionLevel user
@@ -134,6 +134,7 @@ Section
   WriteRegStr HKCU "${UNKEY}" "DisplayName" "${NAME}"
   WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${UNKEY}" "Publisher" "${PUBLISHER}"
+  WriteRegStr HKCU "${UNKEY}" "Contact" "${CONTACT}"
   WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\${NAME}.exe"
   WriteRegStr HKCU "${UNKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\uninstall.exe"'
